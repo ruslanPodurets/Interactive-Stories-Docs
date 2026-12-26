@@ -1,2 +1,2 @@
-# Interactive-Stories-Docs
-Repo with docs
+# Interactive Stories Docs
+Interactive Stories docs, like Privacy Policy and another legal documentation
