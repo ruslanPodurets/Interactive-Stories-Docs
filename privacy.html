@@ -87,21 +87,35 @@
   <h2>1. Information We Handle</h2>
   <p>Depending on the features you use, the following categories may be processed:</p>
   <ul>
-    <li><strong>Account and profile information:</strong> name, email address,
-      and avatar associated with your account.</li>
+    <li><strong>Account and profile information:</strong> email address,
+      user ID and, with Google Sign-In, your name.</li>
     <li><strong>Authentication information:</strong> information needed to
       authenticate you using Google Sign-In or email and password through
       Firebase Authentication. Authentication credentials are handled by the
       authentication provider; we do not use your password as a Firestore
       profile field.</li>
-    <li><strong>Game information:</strong> game progress, characters, story
-      playthroughs, and related information needed to provide and synchronize
-      the game experience.</li>
+    <li><strong>Game information:</strong> game progress, characters, and story
+      playthroughs. They are stored only on your device and are not sent to
+      us.</li>
     <li><strong>Purchase-related information:</strong> information about
       purchases or subscriptions, such as product and entitlement/status
       information needed to provide purchased features. Payments are handled
       through Google Play Billing. We do not ask you to provide payment card
       details directly in the App.</li>
+    <li><strong>In-game currency (Fate):</strong> your balance and its history,
+      linked to your account.</li>
+    <li><strong>Messages to us:</strong> the text you send with the feedback
+      form or from a warning or block screen, the app version, and a
+      screenshot if you add one.</li>
+    <li><strong>Fair play information:</strong> your user ID if you are signed
+      in, a device ID converted into a code that cannot be converted back,
+      device model, Android version, and app version. The App sends them when
+      it checks whether access is blocked and when it reports changed save
+      files, a changed copy of the App, or attempts to get paid content
+      without paying. This also applies without an account, but only after you
+      confirm the "Fair play" notice. If we send a warning or block access,
+      we also store the reason and the date. A person decides this, not a
+      program.</li>
     <li><strong>Local app data:</strong> cached stories and game content,
       local game settings, and data for an active game session or current
       playthrough stored on your device.</li>
@@ -117,8 +131,7 @@
   <p>We use information, as applicable, to:</p>
   <ul>
     <li>create and manage your account and authenticate sign-ins;</li>
-    <li>save and synchronize your profile, game progress, characters, and
-      story playthroughs;</li>
+    <li>maintain your account, your Fate balance, and its history;</li>
     <li>provide features and content associated with purchases or
       subscriptions;</li>
     <li>display and manage advertising, including applying your advertising
@@ -135,11 +148,17 @@
     <li><strong>Firebase Authentication:</strong> provides Google Sign-In and
       email-and-password authentication.</li>
     <li><strong>Cloud Firestore:</strong> stores account profile information,
-      game progress, characters, story playthroughs, and purchase- or
-      subscription-related information.</li>
+      purchase- or subscription-related information, the Fate balance and its
+      history, messages to us, and fair play information.</li>
+    <li><strong>Cloud Functions and Cloud Storage for Firebase:</strong> run
+      our server functions and store screenshots you send us.</li>
+    <li><strong>Firebase App Check with Google Play Integrity:</strong> checks
+      that requests to our server come from the genuine App.</li>
     <li><strong>Google AdMob:</strong> provides advertisements and may process
       advertising identifiers, IP address, device information, and
-      advertising-related interaction data.</li>
+      advertising-related interaction data. If you watch an ad for a reward
+      while signed in, your user ID is sent to Google with it, so that the
+      reward reaches your account.</li>
     <li><strong>Google Play Billing:</strong> processes in-app purchases and
       subscriptions. Google Play handles payment processing; the App may
       receive purchase and entitlement information needed to provide the
@@ -226,16 +245,19 @@
 
   <h2>8. Data Retention</h2>
   <p>
-    Account and game information is retained while your account remains
-    active, unless a shorter retention period is required or appropriate.
-    Local cached content, settings, and active-session data may remain on
+    Account information, purchases, and Fate are retained while your account
+    remains active, unless a shorter retention period is required or
+    appropriate. Messages are kept until we delete them, at the latest until
+    you delete your account. Fair play reports are deleted 180 days after the
+    reported event last happened. Warnings and blocks are kept until they are
+    lifted. Game progress, local cached content, settings, and active-session data may remain on
     your device until they are cleared by the App, you remove them, or you
     uninstall the App, subject to the operating system and app behavior.
   </p>
   <p>
     When you confirm an account-deletion request, we delete personal
-    information and game progress from systems under our control immediately.
-    Some records held by service providers, including technical logs,
+    information from systems under our control immediately, except for the
+    records listed in section 9. Some records held by service providers, including technical logs,
     security records, backups, or payment records, may remain for periods
     determined by those providers or required by law. For example, Firebase
     describes service-specific retention and deletion periods in its
@@ -245,14 +267,29 @@
   <h2>9. Account and Data Deletion</h2>
   <p>You can request deletion of your account in either of these ways:</p>
   <ul>
-    <li>use the account-deletion option in the App's settings; or</li>
-    <li>send a request to <a href="mailto:ruslan.podurets.apps@gmail.com">ruslan.podurets.apps@gmail.com</a>.</li>
+    <li>use the account-deletion option in the App's Profile; or</li>
+    <li>send a request to <a href="mailto:ruslan.podurets.apps@gmail.com">ruslan.podurets.apps@gmail.com</a>,
+      as described on the
+      <a href="https://interactiverpg-4091e.web.app/delete-account" target="_blank" rel="noopener noreferrer">account deletion page</a>.</li>
   </ul>
   <p>
     After the deletion request is confirmed, we immediately delete the
-    account profile and associated personal information and game progress,
-    including characters and story playthroughs, from systems under our
-    control. Data held by Google or other service providers may be subject
+    account profile and associated personal information, including Fate,
+    messages, screenshots, and fair play reports, from systems under our
+    control. Deletion in the App also removes the account's game progress from
+    your device; after a request by email, uninstall the App or clear its data
+    to remove it.
+  </p>
+  <p>We keep these records after deletion:</p>
+  <ul>
+    <li>the record of a purchase with your former user ID, so that a purchase
+      cannot be used twice and refunds can be handled;</li>
+    <li>our log of administrator actions on an account, with its former user
+      ID; and</li>
+    <li>the block of a device, if the account was blocked.</li>
+  </ul>
+  <p>
+    Data held by Google or other service providers may be subject
     to their own deletion processes, backup cycles, legal retention duties,
     and policies. Information that must be retained by law may be kept for
     the legally required period and restricted to that purpose.
